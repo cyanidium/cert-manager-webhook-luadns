@@ -1,4 +1,4 @@
-FROM docker.io/golang:1.26.11-alpine3.24 AS build_deps
+FROM docker.io/golang:1.27.5-alpine3.25 AS build_deps
 ARG TARGETARCH
 
 RUN apk add --no-cache git
@@ -17,7 +17,7 @@ COPY pkg/main.go .
 
 RUN CGO_ENABLED=0 GOARCH=$TARGETARCH go build -o webhook -ldflags '-w -extldflags "-static"' .
 
-FROM docker.io/alpine:3.24.4
+FROM docker.io/alpine:3.25.1
 
 RUN apk add --no-cache ca-certificates
 

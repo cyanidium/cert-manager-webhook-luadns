@@ -1,15 +1,14 @@
 # ACME webhook for luadns
 
-The ACME issuer type supports an optional 'webhook' solver, which can be used
-to implement custom DNS01 challenge solving logic. This is an implementation
-for [luadns](https://www.luadns.com/).
+The ACME issuer type supports an optional 'webhook' solver, which can be used to implement custom DNS01 challenge
+solving logic. This is an implementation for [luadns](https://www.luadns.com/).
 
 ## Building
 
 Running `make build` will use podman/buildah to create the container image.
 
-To install into a cluster with helm, first copy and edit the
-charts/cert-manager-webhook-luadns/values.yaml` file, then run:
+To install into a cluster with helm, first copy and edit the charts/cert-manager-webhook-luadns/values.yaml\` file, then
+run:
 
 ```shell
 helm install cert-manager-webhook-luadns charts/cert-manager-webhook-luadns \
@@ -19,8 +18,7 @@ helm install cert-manager-webhook-luadns charts/cert-manager-webhook-luadns \
 
 ## Running the test suite
 
-You will need to [create an API token](https://app.luadns.com/users/api_keys)
-before you can run the tests.
+You will need to [create an API token](https://app.luadns.com/users/api_keys) before you can run the tests.
 
 ```bash
 cp testdata/luadns-token.yaml.example testdata/luadns-token.yaml
